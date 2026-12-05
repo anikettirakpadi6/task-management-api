@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from database import get_db
-from schemas import TaskCreate, TaskResponse
+from schemas.task import TaskCreate, TaskResponse
 from services.task import (
   create_task,
   get_all_tasks,
@@ -16,7 +16,7 @@ router = APIRouter(
 
 @router.post("/", response_model=TaskResponse, status_code=201)
 def add_task(
-    task_data = TaskCreate,
+    task_data: TaskCreate,
     db: Session = Depends(get_db)
 ):
     return create_task(db, task_data)
