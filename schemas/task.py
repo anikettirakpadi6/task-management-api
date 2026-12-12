@@ -3,10 +3,11 @@ from typing import Literal
 
 class TaskCreate(BaseModel):
     title: str = Field(min_length=3, max_length=100)
-    description: str | None= None
+    description: str | None = None
     priority: Literal["low", "medium", "high"] = "medium"
     created_by: str
-    
+class TaskStatusUpdate(BaseModel):
+    status: Literal["pending", "in_progress", "completed"]
 class TaskResponse(BaseModel):
     id: int
     title: str
@@ -14,6 +15,5 @@ class TaskResponse(BaseModel):
     priority: str
     status: str
     created_by: str
-    
     class Config:
-        from_attributes = True    
+        from_attributes = True
